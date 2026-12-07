@@ -49,9 +49,11 @@ There is no API key, no backend and no tracking.
 - **axe-core in Vitest** (`tests/app.test.tsx`): runs axe with the `wcag2a`, `wcag2aa`, `wcag21a` and `wcag21aa` tags on four states of the rendered app: live data, HTTP error, empty data and loading. Each must have zero violations.
 - **Colour contrast unit tests** (`tests/contrast.test.ts`): read the colour tokens from `src/styles.css` and compute the WCAG contrast ratio for each text pair (at least 4.5:1) and UI pair (at least 3:1). jsdom cannot compute rendered colours, so this covers what axe cannot check there.
 - **Keyboard-only test** (`tests/app.test.tsx`): uses Testing Library's `user-event` to Tab to the skip link, activate it with Enter, then Tab through search, both checkboxes and Refresh, typing and toggling with the keyboard only.
-- **Real browser check:** axe-core was also run in headless Chrome against the built app; it reported 0 violations across 26 passed rules.
+- **Real browser check:** axe-core was also run in headless Chrome against the live page (https://london-tube-status-six.vercel.app); it reported 0 violations across 26 passed rules.
 
-Manual checks still matter: automated tools catch only part of WCAG. Keyboard order, focus visibility and the screen reader announcements were also checked by hand.
+Automated tools catch only part of WCAG, so these checks do not prove full WCAG 2.1 AA conformance.
+
+**Not yet tested:** manual testing with a screen reader (for example NVDA or VoiceOver) has not been done. It is planned.
 
 ## How it works
 
